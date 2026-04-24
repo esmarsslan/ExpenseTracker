@@ -1,0 +1,22 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1 class="title-font">Fin<span class="accent">track</span></h1>
+    <p class="subtitle">Hesabınıza giriş yapın</p>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label>E-posta</label>
+      <input type="email" [(ngModel)]="email" name="email" placeholder="ornek@mail.com" required />
+
+      <label>Şifre</label>
+      <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required />
+
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ loading ? 'Giriş yapılıyor...' : 'Giriş Yap' }}
+      </button>
+    </form>
+
+    <p class="link">Hesabınız yok mu? <a routerLink="/register">Kayıt Ol</a></p>
+  </div>
+</div>

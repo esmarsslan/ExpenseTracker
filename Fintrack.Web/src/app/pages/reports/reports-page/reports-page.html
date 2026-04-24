@@ -1,0 +1,42 @@
+<div class="grid" *ngIf="summary">
+  <article class="card kpi">
+    <h3>Ortalama Günlük Harcama</h3>
+    <p>₺{{ dailyAvg | number:'1.0-0' }}</p>
+  </article>
+  <article class="card kpi">
+    <h3>Birikim Oranı</h3>
+    <p [class]="savingsRate >= 0 ? 'success' : 'danger'">%{{ savingsRate | number:'1.1-1' }}</p>
+  </article>
+  <article class="card kpi">
+    <h3>Toplam Gelir</h3>
+    <p class="success">₺{{ summary.totalIncome | number:'1.0-0' }}</p>
+  </article>
+  <article class="card kpi">
+    <h3>Toplam Gider</h3>
+    <p class="danger">₺{{ summary.totalExpense | number:'1.0-0' }}</p>
+  </article>
+
+  <article class="card chart">
+    <h3>Kategori Dağılımı</h3>
+    <div class="chart-container">
+      <canvas baseChart
+        [data]="donutData"
+        [options]="donutOptions"
+        type="doughnut">
+      </canvas>
+    </div>
+  </article>
+
+  <article class="card chart">
+    <h3>Gelir vs Gider</h3>
+    <div class="chart-container">
+      <canvas baseChart
+        [data]="barData"
+        [options]="barOptions"
+        type="bar">
+      </canvas>
+    </div>
+  </article>
+</div>
+
+<div class="loading" *ngIf="!summary">Yükleniyor...</div>

@@ -1,0 +1,14 @@
+{
+  "name": "expense-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:api": "cd ExpenseTracker.Api && dotnet run",
+    "start:web": "cd Fintrack.Web && npm start",
+    "start": "powershell -ExecutionPolicy Bypass -File ./start-dev.ps1",
+    "stop": "powershell -ExecutionPolicy Bypass -File ./stop-dev.ps1",
+    "build:api": "dotnet build ExpenseTracker.sln",
+    "build:web": "cd Fintrack.Web && npx ng build",
+    "build": "npm run build:api && npm run build:web"
+  }
+}

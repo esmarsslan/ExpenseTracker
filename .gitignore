@@ -1,0 +1,69 @@
+# ===== Build outputs =====
+bin/
+obj/
+dist/
+out-tsc/
+tmp/
+build/
+publish/
+
+# ===== .NET =====
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.dll
+*.exe
+*.pdb
+*.cache
+project.lock.json
+/packages/
+TestResults/
+*.nupkg
+*.snupkg
+*.VisualState.xml
+*.coverage
+*.coveragexml
+
+# Visual Studio / Rider makineye özel dosyalar
+.vs/
+*.rsuser
+*.sln.iml
+launchSettings.json
+
+# ===== Node / Angular =====
+node_modules/
+npm-debug.log
+yarn-error.log
+.angular/
+.sass-cache/
+
+# ===== IDE =====
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ===== Environment & secrets =====
+.env
+.env.*
+!.env.example
+*.env.local
+appsettings.Development.json
+appsettings.Local.json
+appsettings.Production.json
+# Ana appsettings.json'u da ignore ediyoruz; appsettings.Example.json paylaşılacak.
+ExpenseTracker.Api/appsettings.json
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ===== Log / coverage =====
+*.log
+coverage/
+logs/

@@ -1,0 +1,62 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.card {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.kpi { grid-column: span 3; }
+.kpi h3 { font-size: 13px; color: var(--text-dim); margin: 0; font-weight: 500; }
+.kpi p { font-size: 28px; font-weight: 800; margin: 8px 0 0; }
+.chart { grid-column: span 6; min-height: 260px; }
+.chart h3 { margin: 0 0 16px; font-size: 16px; }
+.success { color: var(--success); }
+.danger { color: var(--danger); }
+
+// Breakdown bars
+.breakdown { display: flex; flex-direction: column; gap: 12px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px;
+  align-items: center;
+  gap: 10px;
+}
+.bar-label { font-size: 13px; color: var(--text-dim); }
+.bar-track {
+  height: 8px;
+  background: var(--bg-elev);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--cyan));
+  border-radius: 4px;
+  min-width: 4px;
+}
+.bar-value { font-size: 13px; font-weight: 700; text-align: right; }
+
+// Summary card
+.summary-card { display: flex; flex-direction: column; gap: 14px; }
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.summary-row.total { font-size: 18px; font-weight: 800; }
+.summary-card hr {
+  border: none;
+  border-top: 1px solid var(--stroke);
+  margin: 0;
+}
+
+.loading { text-align: center; color: var(--text-dim); padding: 60px 0; }
+
+@media (max-width: 960px) {
+  .kpi, .chart { grid-column: span 12; }
+}

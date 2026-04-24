@@ -1,0 +1,71 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo title-font">Fin<span>track</span></div>
+      <div class="subtitle">Kişisel Finans</div>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/dashboard" routerLinkActive="active">📊 Dashboard</a>
+      <a routerLink="/expenses" routerLinkActive="active">💳 Harcamalar</a>
+      <a routerLink="/reports" routerLinkActive="active">📈 Raporlar</a>
+    </nav>
+
+    <div class="profile">
+      <div class="avatar">{{ userInitials }}</div>
+      <div>
+        <div class="name">{{ userEmail }}</div>
+        <button class="logout-btn" (click)="logout()">Çıkış Yap</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div class="page title-font">{{ monthLabel }}</div>
+      <div class="actions">
+        <button class="primary" (click)="openIncomeModal()">
+          + Gelir Ekle
+        </button>
+      </div>
+    </header>
+
+    <section class="page-body">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>
+
+<!-- Income Modal -->
+<div
+  class="modal-backdrop"
+  *ngIf="showIncomeModal"
+  (click)="showIncomeModal = false"
+>
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h3>Gelir Ekle</h3>
+    <div class="modal-form">
+      <div class="field">
+        <label>Açıklama</label>
+        <input
+          type="text"
+          [(ngModel)]="newIncome.description"
+          placeholder="Maaş, Freelance, vb."
+        />
+      </div>
+      <div class="field">
+        <label>Tutar (₺)</label>
+        <input type="number" [(ngModel)]="newIncome.amount" placeholder="0" />
+      </div>
+      <div class="field">
+        <label>Tarih</label>
+        <input type="date" [(ngModel)]="newIncome.date" />
+      </div>
+    </div>
+    <div class="modal-error" *ngIf="incomeError">{{ incomeError }}</div>
+    <div class="modal-actions">
+      <button class="ghost" (click)="showIncomeModal = false">İptal</button>
+      <button class="primary" (click)="addIncome()">Kaydet</button>
+    </div>
+  </div>
+</div>

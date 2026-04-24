@@ -1,0 +1,54 @@
+<div class="grid" *ngIf="summary">
+  <article class="card kpi">
+    <h3>Toplam Gelir</h3>
+    <p class="success">₺{{ summary.totalIncome | number:'1.0-0' }}</p>
+  </article>
+  <article class="card kpi">
+    <h3>Toplam Harcama</h3>
+    <p class="danger">₺{{ summary.totalExpense | number:'1.0-0' }}</p>
+  </article>
+  <article class="card kpi">
+    <h3>Net Bakiye</h3>
+    <p [class]="summary.balance >= 0 ? 'success' : 'danger'">₺{{ summary.balance | number:'1.0-0' }}</p>
+  </article>
+  <article class="card kpi">
+    <h3>En Yüksek Kategori</h3>
+    <p>{{ topCategory || '—' }}</p>
+  </article>
+
+  <article class="card chart">
+    <h3>Kategori Dağılımı</h3>
+    <div class="breakdown" *ngIf="summary.categoryBreakdown">
+      <div class="bar-row" *ngFor="let item of summary.categoryBreakdown | keyvalue">
+        <span class="bar-label">{{ item.key }}</span>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="(item.value / summary.totalExpense) * 100"></div>
+        </div>
+        <span class="bar-value">₺{{ item.value | number:'1.0-0' }}</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card chart summary-card">
+    <h3>Özet</h3>
+    <div class="summary-row">
+      <span>Gelir</span>
+      <span class="success">₺{{ summary.totalIncome | number:'1.0-0' }}</span>
+    </div>
+    <div class="summary-row">
+      <span>Gider</span>
+      <span class="danger">₺{{ summary.totalExpense | number:'1.0-0' }}</span>
+    </div>
+    <hr />
+    <div class="summary-row total">
+      <span>Bakiye</span>
+      <span>₺{{ summary.balance | number:'1.0-0' }}</span>
+    </div>
+    <div class="summary-row" *ngIf="summary.totalIncome > 0">
+      <span>Birikim Oranı</span>
+      <span>%{{ (summary.balance / summary.totalIncome * 100) | number:'1.1-1' }}</span>
+    </div>
+  </article>
+</div>
+
+<div class="loading" *ngIf="!summary">Yükleniyor...</div>

@@ -1,0 +1,30 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.card {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.kpi { grid-column: span 3; }
+.kpi h3 { font-size: 13px; color: var(--text-dim); margin: 0; font-weight: 500; }
+.kpi p { font-size: 28px; font-weight: 800; margin: 8px 0 0; }
+.chart { grid-column: span 6; min-height: 300px; }
+.chart h3 { margin: 0 0 16px; font-size: 16px; }
+
+.chart-container {
+  position: relative;
+  height: 240px;
+}
+
+.success { color: var(--success); }
+.danger { color: var(--danger); }
+.loading { text-align: center; color: var(--text-dim); padding: 60px 0; }
+
+@media (max-width: 960px) {
+  .kpi, .chart { grid-column: span 12; }
+}
